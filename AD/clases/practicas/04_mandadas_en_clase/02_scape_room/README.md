@@ -1,6 +1,6 @@
 # Escape Room Online
 
-Implementación de un juego de **Escape Room Online** desarrollado en **PHP**.
+Implementación de un juego de **Escape Room Online** desarrollado en **PHP**
 ---
 
 ## Documentación y Capturas
