@@ -35,7 +35,7 @@
             
             Es el contenedor principal que construye la lista desplegable. 
             
-                name    Es el identificador que usará PHP para capturar el dato enviado 
+                name    Es el identificador que usará PHP para capturar el dato enviado con $_POST
                 id      Sirve para vincularlo visualmente con el <label>
 
 
@@ -43,8 +43,18 @@
             
             Define cada uno de los elementos elegibles dentro del menú
 
-                value   Contiene el dato real que viaja oculto al servidor, y el texto "PHP" es la cara visible que el 
-                        usuario lee en la pantalla.
+                value   Contiene el dato real que viaja oculto al servidor
+
+        En resumen, le pides el dato al servidor usando el name del contenedor principal (<select>), y el servidor
+        te responderá entregándote el value de la opción específica que el usuario haya seleccionado de la lista.
+
+
+        EJEMPLO
+
+        $lenguajeElegido = $_POST['lenguaje']; 
+        
+                Utilizas el name ("lenguaje")
+                Esto guardará "php", "js" o "py" dependiendo de lo que el usuario eligió.
     -->
     
 </body>
