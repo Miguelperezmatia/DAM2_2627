@@ -9,16 +9,18 @@
     
     <form action="res.php" method="post">
 
-
-
         <!-- 
             EXPLICACIÓN DE HIDDEN:
 
             El tipo "hidden" (oculto) crea un campo en el formulario que el usuario no puede ver ni modificar. 
-            
-            Se utiliza para enviar datos de forma "invisible" a la siguiente página cuando se hacen formularios en la pagina
-            donde se ha recibido un formulario
 
+            Cada vez que el jugador pulsa el botón de enviar respuesta, la página se recarga por completo y el servidor
+            procesa el código desde cero, olvidando cualquier variable anterior
+
+            Usa un hidden cuando necesites que un dato "secreto" o técnico viaje del navegador del usuario al servidor,
+            sin que el usuario tenga que escribirlo ni verlo en pantalla.
+
+            OJO SI QUEREMOS MOSTRALO HACEMOS UN H3 CON ESE VALOR Y A SEGUIR
 
             Aunque el usuario no vea ese valor en la pantalla (porque la etiqueta es hidden), el navegador sí lo necesita.
             Si no usas echo, el HTML llega al navegador completamente vacío (value=""). 
