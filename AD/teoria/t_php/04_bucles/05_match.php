@@ -21,4 +21,16 @@
             default => "Operador inválido",
         };
 
+        function comprobar($numero, $numero_aleatorio, $apuesta)
+        {
+            return match($apuesta)
+            {
+                "iguales" => $numero === $numero_aleatorio,
+                "jugador_menor" => $numero < $numero_aleatorio,
+                "jugador_mayor" => $numero > $numero_aleatorio,
+                "default" => "apuesta inválida",
+            };
+        }
+
+
     ?>
