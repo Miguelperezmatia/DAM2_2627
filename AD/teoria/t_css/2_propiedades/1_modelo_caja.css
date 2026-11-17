@@ -1,12 +1,11 @@
 /*  Obliga al navegador a incluir el padding y el border dentro del width que tú definiste  */
 
-
 * 
 {
-    margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
+
 
 
 /*
