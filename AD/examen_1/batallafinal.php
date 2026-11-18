@@ -7,41 +7,49 @@
 </head>
 <body>
 
-    <?php $numero_aleatorio = rand(1,10);?>
+    <h1>CHOFO SACA</h1>
 
-    <h1 style="color: black; text-align: center;">CHOFO SACA</h1>
-    <input style="border: solid 2px black; padding: 20px; text-align: center; color: green;" type="number" value="<?php echo $numero_aleatorio;?>" readonly>
+    <?php
 
-    <?php 
-
-        $numero = $_POST["numero"];
-        $opcion1 = $_POST["boton1"];
-        $opcion2 = $_POST["boton2"];
-
-        
-        
-        function compararNumeros ($opcion, $numero, $aleatorio) : bool
+        function generar_aleatorio()
         {
-            return match($opcion)
+            return rand(1,10);
+        }
+
+        function comprobar($numero, $numero_aleatorio, $apuesta)
+        {
+            return match($apuesta)
             {
-                "jugador a diferencia de 1" =>  $numero == $aleatorio + 1 || $numero == $aleatorio -1 ? true : false,
-                "jugador a diferencia de 2" =>  $numero == $aleatorio + 2 || $numero == $aleatorio -2 ? true : false,
-                "iguales"                   =>  $numero == $aleatorio ? true : false,
-                default                     =>  "Opción inválida",
+                "iguales" => $numero === $numero_aleatorio,
+                "jugador_diferencia_1" => abs($numero - $numero_aleatorio) === 1,
+                "jugador_diferencia_2" => abs($numero - $numero_aleatorio) === 2,
+                default => "apuesta inválida",
             };
         }
     
-        $validar1 = compararNumeros($opcion1, $numero, $numero_aleatorio);
-        $validar2 = compararNumeros($opcion2, $numero, $numero_aleatorio);
+        if(isset($_POST["numero"]) && isset($_POST["apuesta1"])  && isset($_POST["apuesta2"]))
+        {
+                $numero = (int)$_POST["numero"];
+                $apuesta1 = $_POST["apuesta1"];
+                $apuesta2 = $_POST["apuesta2"];
 
-        if($validar1 || $validar2)
-            echo "<h1>¡EDB!</h1><br><p>¡Enhorabuena de la buena!</p>";
+        $num_ale = generar_aleatorio();
+                
+        echo "<input type='number' value = '$num_ale' required>";
+
+        if(comprobar($numero, $num_ale, $apuesta1) || comprobar($numero, $num_ale, $apuesta2))
+            {
+                echo "<h1>¡EDB!</h1>";
+                echo "<p>Enhorabuena de la buena</p>";
+            }
         else 
-            echo "<h1>OHHHH!!</h1><br><p>¡Has perdido!</p>";
+            {
+                echo "<h3>OHHHH</h3>";
+                echo "<p>Has perdido</p>";
+            }
+        }
 
     ?>
-
-
     
 </body>
 </html>
