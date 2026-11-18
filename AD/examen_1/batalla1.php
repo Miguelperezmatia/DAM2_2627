@@ -8,61 +8,65 @@
 <body>
 
     <?php 
-        $numero_aleatorio = rand(1,3); 
-    ?>
-
-    
-    <h1 style="text-align: center;">CHOFI SACA</h1> 
-    <br>
-    <input style="border: solid 2px black; padding: 20px; text-align: center; color: red;" type="number" value="<?php echo $numero_aleatorio;?>" readonly>
-  
-    <br><br>
-
-       <?php 
-            $continuar = "<input type='submit' value='Continuar ->'disabled>";
-            $atras = "<input type='submit' value='Volver atrás ->'disabled>";
-
-            echo $continuar;
-            echo $atras;
-       ?>
-
-    <?php 
-
-        function compararNumeros ($opcion, $numero, $aleatorio) : bool
+        function generar_formulario(bool $deshabilitar, $action, $value)
         {
-            return match($opcion)
+            $at_deshabilitar = $deshabilitar ? "disabled" : "";
+
+            return 
+            
+            "<form action='$action' method='post'>
+
+                <input type='submit' value='$value' $at_deshabilitar>
+
+            </form>";
+        }
+
+        function generar_aleatorio()
+        {
+            return rand(1,3);
+        }
+
+        function comprobar($numero, $numero_aleatorio, $apuesta)
+        {
+            return match($apuesta)
             {
-                "jugador mayor" => $numero > $aleatorio ? true : false,
-                "jugador menor" => $numero < $aleatorio ? true : false,
-                "iguales"       => $numero == $aleatorio ? true : false,
-                default         => "Opción inválida",
+                "iguales" => $numero === $numero_aleatorio,
+                "jugador_menor" => $numero < $numero_aleatorio,
+                "jugador_mayor" => $numero > $numero_aleatorio,
+                default => "apuesta inválida",
             };
         }
+
+
+    ?>
+
+    <h1>CHOFI SACA</h1>
+
+    <?php 
     
-        (int) $numero = $_POST["numero"];
-        $opcion = $_POST["boton"];
+        if(isset($_POST["numero"]) && isset($_POST["apuesta"]))
+        {
+                $numero = (int)$_POST["numero"];
+                $apuesta = $_POST["apuesta"];
 
+        $num_ale = generar_aleatorio();
+                
+        echo "<input type='number' value = '$num_ale' required>";
 
-
-        if(compararNumeros($opcion, $numero, $numero_aleatorio) === true)
+        if(comprobar($numero, $num_ale, $apuesta))
             {
-                echo "<h3 style='color: green; text-align: center;'>¡PERFECTO! CONTINÚAS</h3> <br>";
-
-                $continuar = $continuar.str_replace ("disabled", "", $continuar);
-                echo $continuar;
-
-                echo "<form action='chofo.php' method='post'></form>";
+                echo "<h3>PERFECTO, CONTINÚAS</h3>";
+                echo generar_formulario(false, "chofo.php", "Continuar");
+                echo generar_formulario(true,  "chofi.php", "Volver atrás");
             }
         else 
             {
-                echo "<h2 style='color: red; text-align: center;'>MUERTO</h2>";
-
-                $atras = $atras.str_replace("disabled", "", $atras);
-                echo $atras;
-
-                echo "<form action='chofi.php' method='post'></form>";
+                echo "<h3>MUERTO</h3>";
+                echo generar_formulario(true,  "chofo.php", "Continuar");
+                echo generar_formulario(false,  "chofi.php", "Volver atrás");
             }
-    ?> 
+        }
 
+    ?>
 </body>
 </html>
