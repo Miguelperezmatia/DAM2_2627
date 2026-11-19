@@ -1,0 +1,57 @@
+/*
+        1. ¿Qué elementos son de bloque (display: block)?
+
+            Ocupan todo el ancho disponible de su contenedor padre (por defecto) y siempre empiezan en una línea 
+            nueva, empujando a los siguientes elementos hacia abajo.
+
+                Estructura y secciones: <div>, <section>, <article>, <main>, <header>, <footer>, <nav>, <aside>
+
+                Títulos y texto: <h1> a <h6>, <p>, <blockquote>, <pre>
+
+                Listas y tablas: <ul>, <ol>, <li>, <dl>, <dt>, <dd>, <table>
+
+                Formularios: <form>, <fieldset>
+
+
+
+        puedes definir width y height sin problemas. Si no pones width, se estira al 100 % (menos sus márgenes/relleno).
+
+        margin y padding funcionan en los 4 lados (arriba, abajo, izquierda, derecha) y empujan a otros elementos.
+
+        Un elemento  con ancho definido se centra horizontalmente con margin-inline: auto (o margin: 0 auto).
+
+
+
+
+
+    2. ¿Qué elementos son en línea (display: inline)?
+    
+    Ocupan solo el ancho de su contenido y fluyen dentro de la misma línea junto a otros elementos inline o texto, 
+    sin forzar saltos de línea.
+
+        Texto y énfasis: <span>, <a>, <strong>, <em>, <b>, <i>, <small>, <code>, <mark>, <sub>, <sup>, <label>
+
+        Multimedia / reemplazo: <img>, <input>, <button>, <select>, <textarea> (nota: aunque son inline por flujo, muchos como <img> o <input> se comportan como inline-block y aceptan dimensiones)
+
+        (Existe también display: inline-block, que mezcla ambos mundos: fluye en línea, pero respeta ancho, alto y márgenes verticales).
+
+
+        
+
+        width y height se ignoran. El tamaño lo dictan el texto o contenido interno.
+
+
+        el padding y margin horizontales (left / right) funcionan con normalidad, pero el margin vertical 
+        (top / bottom) no desplaza las líneas anteriores ni posteriores (y el padding vertical puede 
+        solaparse visualmente con otras líneas).
+
+
+        Los elementos en línea se alinean como texto usando text-align: center en su contenedor padre.
+
+
+
+
+    Cambiar el comportamiento con display:
+
+    Puedes cambiar cualquier etiqueta en el CSS (por ejemplo, hacer que un <a> parezca un botón de bloque con display: inline-block o display: block), pero conviene respetar la semántica HTML (usar <p> para párrafos y <span> o <a> para fragmentos de texto/enlaces) y apoyarte en Flexbox (display: flex) o Grid (display: grid) para maquetar layouts modernos.
+*/
