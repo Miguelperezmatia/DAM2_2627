@@ -1,0 +1,31 @@
+/*
+    box-shadow
+
+    Desplazamiento horizontal: 
+    
+        ¿La sombra se mueve hacia la derecha (+) o hacia la izquierda (-)?
+
+
+    Desplazamiento vertical: 
+    
+        ¿La sombra se mueve hacia abajo (+) o hacia arriba (-)?
+
+
+    Difuminado (Blur): 
+    
+        ¿Qué tan borrosa y suave es la sombra? 
+        Si pones 0, será un bloque sólido como un borde duplicado; cuanto mayor sea el número, 
+        más difuminada y elegante se verá).
+
+
+    Color:
+     
+        El color de la sombra (puedes usar nombres, códigos hexadecimales o rgba para darle transparencia).
+
+
+
+    EJEMPLO
+
+        box-shadow: 5px 5px  0px black;
+*/
+
