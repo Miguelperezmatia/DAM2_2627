@@ -1,12 +1,31 @@
 /*
     Sirve para mover contenedores enteros (como un bloque <div>)
 
+    
+    Acepta width, height y márgenes en los 4 lados.
+
 
     display: flex
     
         convierte al contenedor en una caja flexible y hace que todos los elementos que estén directamente dentro
         de él (elementos hijos) se coloquen automáticamente en una fila horizontal, uno al lado del otro.
 
+        Solo manda sobre los hijos directos (el primer nivel dentro de un contenedor), NO AFECTA A LOS NIETOS
+
+    gap: 
+    
+        Se usa exclusivamente en contenedores flexibles (display: flex) para crear espacios limpios 
+        automáticamente entre los elementos hermanos que están dentro.
+
+        el primer valor es la separación vertical y el segundo es la separación horizontal 
+
+            px
+            %
+
+    flex-direction: 
+    
+        row         los elementos se colocan en una fila horizontal 
+        column      los elementos se colocan de forma vertical
 
     justify-content: 
     
@@ -38,13 +57,4 @@
             center:         centra los elementos verticalmente en el medio del contenedor.
 
             baseline:       alinea los elementos tomando como referencia la línea base del texto que llevan dentro.
-
-
-    gap: 
-
-        define la separación exacta entre los elementos dentro de un contenedor flex o grid
-
-            el primer valor es la separación vertical y el segundo es la separación horizontal 
-                px
-                %
 */
