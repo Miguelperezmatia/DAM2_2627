@@ -10,13 +10,14 @@
         padding-top, padding-right, padding-bottom, padding-left.
 
         (margin: 10px auto;)   
+
+            Centra un bloque horizontalmente dentro de su contenedor (el elemento debe tener un width definido).
+            Si no centra puedes usar <center> en el html
         
             Solo funciona en elementos que son de bloque (display: block) y tienen un ancho (width) definido.
             
             Para otros elementos como botones usa    margin: 10px 0;
-        
-            Centra un bloque horizontalmente dentro de su contenedor (el elemento debe tener un width definido).
-            Si no centra puedes usar <center> en el html
+
 
 
         1 Valor (padding: 20px;)
