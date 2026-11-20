@@ -1,0 +1,241 @@
+* 
+{
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* CHOFI */
+
+#titulo_chofi
+{
+    color: red;
+    text-align: center;
+}
+
+
+#parrafo
+{
+    text-align: center;
+    margin-bottom: 100px;
+}
+
+#bloque
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+#bloque label 
+{
+    width: 85%;
+    font-weight: bold;
+    text-align: left;
+}
+#input_boton_chofi 
+{
+    display: flex;
+    flex-direction: row;
+    width: 80%;
+    gap: 20px;
+}
+#input_boton_chofi input 
+{
+
+    padding: 50px 15px;      
+    font-size: 30px;    
+    text-align: center;     
+    border: 4px solid black;  
+    border-radius: 8px;
+    width: 85%;
+}
+
+#lucha
+{
+    background-color: red;
+    color: white;
+    box-shadow: 5px 5px  0px black;
+
+}
+
+
+#bloque2
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+}
+
+
+#bloque2 label
+{
+    margin-right: 1300px;
+    margin-top: 200px;
+    font-weight: bold;
+}
+
+#apuesta_chofi
+{
+    color: black;
+    font-weight: bold;
+    border: 5px solid black;
+    border-radius: 9px;
+    width: 85%;
+    padding: 20px;
+}
+
+#apuesta_chofi select
+{
+    font-weight: bold;
+    font-size: 25px;
+}
+
+
+/* CHOFO */
+
+#titulo_chofo
+{
+    text-align: center;
+    color: green;
+    font-size: 15;
+    font-weight: bold;
+}
+
+#p
+{
+    text-align: center;
+}
+
+#bloque_label_boton_input
+{
+    display: flex;
+    flex-direction: column;
+    margin-top: 100px;
+    margin-bottom: 100px;
+}
+
+#bloque_boton_input
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap:100px;
+}
+
+#bloque_boton_input input
+{
+    padding: 75px 125px;
+    border: 3px solid black;
+    border-radius: 5px;
+    font-size: 30px;
+}
+
+#boton_chofo
+{
+    background-color: green;
+    color: white;
+    font-weight: bold;
+}
+
+#label_chofo
+{
+    margin-left: 400px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.apuesta_label
+{
+    display: flex;
+    flex-direction: column;
+}
+
+.apuesta_label label
+{
+    margin-left: 15%;
+    font-weight: bold;
+}
+
+.apuesta_select
+{
+    display: flex;
+    justify-content: center;
+}
+
+.apuesta_select select
+{
+    font-size: 20px;
+    font-weight: bold;
+    width: 80%;
+    padding: 20px; 
+    border: 3px solid black;
+    border-radius: 5px;
+    text-align: center;
+}
+
+/*  BATALLA1    */
+
+#titulo_chofi_saca
+{
+    text-align: center;
+    font-weight: bold;
+    font-size: 45px;
+}
+
+#contenedor_numero
+{
+    display: flex;
+    justify-content: center;
+}
+
+#contenedor_numero input
+{
+    padding: 50px 100px;
+    text-align: center;
+    color: red;
+    font-weight: bold;
+    font-size: 50px;
+    border: 3px solid black;
+    border-radius: 5px;
+    margin-bottom: 75px;
+}
+
+#continuar
+{
+    color: green;
+    text-align: center;
+    font-weight: bold;
+    font-size: 30px;
+}
+
+#cont_form
+{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+        margin-top: 100px;
+
+}
+
+#bot_cont
+{
+    background-color: green;
+    color: white;
+    border: 3px solid black;
+    border-radius: 5px;
+    box-shadow: 5px 5px  0px black;
+    padding: 50px 225px;
+} 
+
+#bot_atras
+{
+    background-color: white;
+    color: black;
+    border: 3px solid black;
+    border-radius: 5px;
+    box-shadow: 5px 5px  0px black;
+    padding: 50px 225px;
+}
