@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <?php 
-        function generar_formulario(bool $deshabilitar, $action, $value)
+        function generar_formulario(bool $deshabilitar, $action, $value, $id="")
         {
             $at_deshabilitar = $deshabilitar ? "disabled" : "";
 
@@ -16,7 +17,7 @@
             
             "<form action='$action' method='post'>
 
-                <input type='submit' value='$value' $at_deshabilitar>
+                <input id=$id type='submit' value='$value' $at_deshabilitar>
 
             </form>";
         }
@@ -40,8 +41,9 @@
 
     ?>
 
-    <h1>CHOFI SACA</h1>
+    <h1  id="titulo_chofi_saca">CHOFI SACA</h1>
 
+  
     <?php 
     
         if(isset($_POST["numero"]) && isset($_POST["apuesta"]))
@@ -50,14 +52,25 @@
                 $apuesta = $_POST["apuesta"];
 
         $num_ale = generar_aleatorio();
-                
-        echo "<input type='number' value = '$num_ale' required>";
+            
+        echo 
+            "<div id='contenedor_numero'>
+   
+                <input type='number' value = '$num_ale' required>;
+
+            </div>";
 
         if(comprobar($numero, $num_ale, $apuesta))
             {
-                echo "<h3>PERFECTO, CONTINÚAS</h3>";
-                echo generar_formulario(false, "chofo.php", "Continuar");
-                echo generar_formulario(true,  "chofi.php", "Volver atrás");
+                
+                echo "<h3 id='continuar'>PERFECTO, CONTINÚAS</h3>";
+
+                echo "<div id='cont_form'>";
+                echo generar_formulario(false, "chofo.php", "Continuar", "bot_cont");
+                echo generar_formulario(true,  "chofi.php", "Volver atrás", "bot_atras");
+                echo "</div>";
+
+                
             }
         else 
             {
@@ -66,7 +79,7 @@
                 echo generar_formulario(false,  "chofi.php", "Volver atrás");
             }
         }
-
     ?>
+
 </body>
 </html>
