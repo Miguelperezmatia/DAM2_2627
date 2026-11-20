@@ -1,0 +1,67 @@
+/*
+    1. Propiedades principales de la tabla
+
+
+        border-collapse: 
+        
+            collapse:   Los bordes de la tabla y las celdas se fusionan en una sola línea
+            separate:   Los bordes de la tabla y las celdas quedan separados
+
+
+        border-spacing (ej. 5px o 10px 4px):
+        
+            Separa los bordes de las celdas cuando usas border-collapse: separate.
+
+            
+
+        width / max-width (ej. 100%, 600px): 
+        
+            Controla el ancho total de la tabla. 
+            Usar width: 100%
+            Usar max-width ayuda a que se adapte mejor.
+
+
+
+        table-layout :
+        
+            fixed:  todas las columnas tienden a repartirse el ancho de forma uniforme 
+
+
+        background-color: 
+        
+            Color de fondo general de la tabla (visible donde no haya fondo propio en filas o celdas).
+
+
+    empty-cells (show | hide): 
+    
+        Con border-collapse: separate, decide si se muestran bordes y fondo en celdas vacías.
+
+
+
+    2. Propiedades principales de celdas y filas (td, th, tr)
+
+
+        border (ej. 1px solid black):
+        
+            Añade bordes a cada celda (td o th). 
+
+
+        padding (ej. 20px o 8px 12px): 
+        
+            Espacio interior entre el contenido de la celda y su borde. 
+
+
+        text-align (left | center | right): 
+        
+            Alineación horizontal del contenido dentro de la celda 
+
+
+        vertical-align (top | middle | bottom): 
+        
+            Alineación vertical dentro de la celda (por defecto suele ser middle).
+
+            
+        background-color en tr:nth-child(even) o tr:hover:
+        
+            Muy útil para hacer filas alternas (efecto cebra) o resaltar la fila al pasar el ratón.
+*/
