@@ -21,7 +21,7 @@
             default => "Operador inválido",
         };
 
-        function comprobar($numero, $numero_aleatorio, $apuesta)
+        function comprobar($numero, $numero_aleatorio, $apuesta) : bool
         {
             return match($apuesta)
             {
@@ -29,6 +29,17 @@
                 "jugador_menor" => $numero < $numero_aleatorio,
                 "jugador_mayor" => $numero > $numero_aleatorio,
                 default => false,
+            };
+        }
+
+        function clasificar($puntuacion) : string
+        {
+            return match(true)
+            {
+                $puntuacion >= 90 => "Excelente",
+                $puntuacion >= 70 => "Apto",
+                $puntuacion >= 50 => "Observación",
+                default => "No apto"
             };
         }
 
