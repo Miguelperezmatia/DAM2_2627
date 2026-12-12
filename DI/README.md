@@ -1,1 +1,1 @@
-Índice de prácticas de Dirección de Interfaces (DI)
+Índice de prácticas de Desarrollo de Interfaces (DI)
